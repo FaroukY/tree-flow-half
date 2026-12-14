@@ -18,6 +18,12 @@ One place I’d particularly like help with is [Section 4](Tree-flow.tex#L481). 
 
 You can [edit the paper](https://github.com/FaroukY/tree-flow-half/edit/main/Tree-flow.tex) or [edit the notes](https://github.com/FaroukY/tree-flow-half/edit/main/Proof-notes.tex) on GitHub and open a pull request. The LaTeX alone is fine. If you help simplify the proof or improve the exposition, feel free to add your name to the “Communicated by” line, or let me know how you’d like to be credited.
 
+## Can we get closer to 2/3?
+
+If you’d like to point your favorite agent at [`ALL_ATTEMPTS_FLATTENED.md`](https://raw.githubusercontent.com/FaroukY/tree-flow-half/main/ALL_ATTEMPTS_FLATTENED.md) and the [current proof](Tree-flow.tex) and see whether it can push 1/2 any closer to 2/3, feel free. If you get somewhere, I’d love to hear about it.
+
+Why stop at 2/3? Take a star with three leaves and unit capacities. Put one unit-weight request between each pair of leaves. The LP can take half of each request, for a total of 3/2. Any two requests share an edge, so we can only take one. This rules out any guarantee above 2/3.
+
 ## Files
 
 - [Paper](Tree-flow.pdf) · [LaTeX](Tree-flow.tex) · [Figures and editable Ipe files](figures/) · [Build instructions](BUILDING.md)
