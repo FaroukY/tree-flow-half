@@ -22,7 +22,7 @@ You can [edit the paper](https://github.com/FaroukY/tree-flow-half/edit/main/Tre
 
 If you’d like to point your favorite agent at [`ALL_ATTEMPTS_FLATTENED.md`](https://raw.githubusercontent.com/FaroukY/tree-flow-half/main/ALL_ATTEMPTS_FLATTENED.md) and the [current proof](Tree-flow.tex) and see whether it can push 1/2 any closer to 2/3, feel free. If you get somewhere, I’d love to hear about it.
 
-Why stop at 2/3? Take a star with three leaves and unit capacities. Put one unit-weight request between each pair of leaves. The LP can take half of each request, for a total of 3/2. Any two requests share an edge, so we can only take one. This rules out any guarantee above 2/3.
+I’m personally convinced that 2/3 is the right answer, based entirely on the experiments I’ve run and pure vibes. (I’d even bet $10 on it!)
 
 ## Files
 
