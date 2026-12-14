@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="draw.py">
+  <info tex="pdftex" />
+  <preamble>\input{glyphtounicode}\pdfgentounicode=1 \usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb}</preamble>
+  <ipestyle name="tree-flow">
+    <layout paper="338 147" origin="0 0" frame="338 147" crop="no" />
+    <color name="ink" value="0.095 0.125 0.165" />
+    <color name="tree" value="0.36 0.40 0.46" />
+    <color name="bluepath" value="0.055 0.275 0.55" />
+    <color name="localpath" value="0.65 0.205 0.035" />
+    <color name="greenpath" value="0.00 0.39 0.30" />
+    <color name="redentry" value="0.68 0.09 0.10" />
+    <color name="subtree" value="0.885 0.933 0.970" />
+    <color name="pale" value="0.80 0.83 0.86" />
+  </ipestyle>
+  <page>
+    <layer name="tree" />
+    <layer name="paths" />
+    <layer name="nodes" />
+    <layer name="labels" />
+    <view layers="tree paths nodes labels" active="labels" />
+    <path layer="tree" stroke="tree" pen="1.05" cap="1" join="1">169 90 m
+169 126 l
+</path>
+    <path layer="tree" stroke="tree" pen="1.05" cap="1" join="1">77 112 m
+169 126 l
+261 112 l
+</path>
+    <path layer="tree" stroke="tree" pen="1.05" cap="1" join="1">102.5 58 m
+128 26 l
+</path>
+    <path layer="tree" stroke="tree" pen="1.05" cap="1" join="1">235.5 58 m
+210 26 l
+</path>
+    <path layer="paths" stroke="bluepath" pen="2.4" cap="1" join="1">36 26 m
+102.5 58 l
+169 90 l
+</path>
+    <path layer="paths" stroke="localpath" pen="2.4" cap="1" join="1" dash="[6 2.2] 0">169 90 m
+235.5 58 l
+302 26 l
+</path>
+    <path layer="nodes" fill="ink">2.4 0 0 2.4 169 126 e
+</path>
+    <path layer="nodes" fill="ink">2.4 0 0 2.4 169 90 e
+</path>
+    <path layer="nodes" fill="ink">2.4 0 0 2.4 36 26 e
+</path>
+    <path layer="nodes" fill="ink">2.4 0 0 2.4 102.5 58 e
+</path>
+    <path layer="nodes" fill="ink">2.4 0 0 2.4 235.5 58 e
+</path>
+    <path layer="nodes" fill="ink">2.4 0 0 2.4 302 26 e
+</path>
+    <path layer="nodes" fill="ink">2.4 0 0 2.4 77 112 e
+</path>
+    <path layer="nodes" fill="ink">2.4 0 0 2.4 261 112 e
+</path>
+    <path layer="nodes" fill="ink">2.4 0 0 2.4 128 26 e
+</path>
+    <path layer="nodes" fill="ink">2.4 0 0 2.4 210 26 e
+</path>
+    <text layer="labels" type="label" pos="169 138" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{10.3}{12.3}\selectfont root</text>
+    <text layer="labels" type="label" pos="169 76" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{12}{14}\selectfont $v$</text>
+    <text layer="labels" type="label" pos="143 62" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.6}{13.6}\selectfont $f$</text>
+    <text layer="labels" type="label" pos="195 62" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.6}{13.6}\selectfont $g$</text>
+    <text layer="labels" type="label" pos="36 11" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{12}{14}\selectfont $s$</text>
+    <text layer="labels" type="label" pos="302 11" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{12}{14}\selectfont $t$</text>
+    <text layer="labels" type="label" pos="63 81" stroke="bluepath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{10.5}{12.5}\selectfont At least $k$ colors</text>
+    <text layer="labels" type="label" pos="275 81" stroke="localpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{10.5}{12.5}\selectfont At least $k$ colors</text>
+  </page>
+</ipe>

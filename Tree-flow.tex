@@ -1,0 +1,565 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfgentounicode
+ \input{glyphtounicode}
+ \pdfglyphtounicode{floorleftbigg}{230A}
+ \pdfglyphtounicode{floorrightbigg}{230B}
+ \pdfgentounicode=1
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1in,footskip=32pt]{geometry}
+\usepackage{graphicx,capt-of,enumitem}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue,
+  pdftitle={A 1/2 Bound for Unit-Demand Multicommodity Flow on Trees},
+  pdfauthor={Elfarouk Harb}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Pcal}{\mathcal P}
+\setlength{\parindent}{15pt}
+\setlist[enumerate]{leftmargin=2.4em,label=\textup{(\roman*)},itemsep=3pt,topsep=5pt,parsep=0pt}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\begin{document}
+\begin{center}
+{\LARGE A $1/2$ Bound for Unit-Demand Multicommodity Flow on Trees\par}
+\medskip
+{\textit{Communicated by Elfarouk Harb}\footnote{The original factor-two proof was found by ChatGPT Astra 6.3 Pro, which was given only the communicating author's previous paper~\cite{Har26} and the single prompt ``Improve the lower bound unconditionally''. We take ownership of it to roughly the same extent that a court stenographer takes ownership of the verdict. Any typos are ours; the proof is not.}\\
+Independent Researcher\\
+\texttt{eyfmharb@gmail.com}\par}
+\end{center}
+
+\begin{abstract}
+We prove that for weighted unit-demand multicommodity flow on trees,
+the integral optimum is at least half the value of the natural linear
+programming relaxation. This improves the recent $2/5$ bound of
+Harb~\cite{Har26}.
+\end{abstract}
+
+\section{Introduction and main result}
+
+The weighted unit-demand multicommodity flow problem on a tree asks for
+a maximum-weight subset of requests that can be routed simultaneously
+without exceeding any edge capacity. Since there is a unique path between
+any two vertices, the choice of requests determines the routing.
+
+Let $T=(V,E)$ be a finite tree with positive integer capacities $u_e$.
+Each request $i$ in a finite set $\F$ has weight $w_i\ge 0$ and uses one
+unit of capacity on every edge of its path $P_i$. Requests are labeled.
+Several requests may have the same endpoints, and each may be accepted
+at most once. A set $S\subseteq\F$ is \emph{feasible} if its load
+$|\{i\in S:e\in P_i\}|$ is at most $u_e$ for every $e\in E$.
+Write $w(S)=\sum_{i\in S}w_i$ and let $\OPT$ denote the maximum weight
+of a feasible set.
+
+Allowing a fraction $x_i$ of each request gives the linear program
+\begin{equation}\label{lp}
+\begin{aligned}
+\text{maximize}\quad &\sum_{i\in\F} w_i x_i \\
+\text{subject to}\quad &\sum_{i:\,e\in P_i} x_i\le u_e && (e\in E),\\
+ &0\le x_i\le 1 && (i\in\F).
+\end{aligned}
+\end{equation}
+Let $\LP$ denote its optimum value. Following~\cite{Har26}, we define
+the integrality gap to be the infimum of $\OPT/\LP$ over instances
+with $\LP>0$.
+
+\begin{theorem}\label{thm:main}
+For every feasible solution $x$ of~\eqref{lp}, there exists a feasible
+set $S\subseteq\F$ such that
+\[
+                 w(S)\ \ge\ \frac12\sum_{i\in\F}w_i x_i.
+\]
+In particular, the integrality gap is at least $1/2$.
+\end{theorem}
+
+Chekuri, Mydlarz, and Shepherd~\cite{CMS} proved a bound of $1/4$ for
+arbitrary weights and capacities. Harb~\cite[Theorem~1.2]{Har26} improved
+this to $2/5$ and gave a polynomial-time algorithm. Our proof of
+Theorem~\ref{thm:main} is existential.
+
+No bound greater than $2/3$ is possible~\cite{CJR}. Consider a three-leaf
+star with unit capacities and one request of weight one between each pair
+of leaves. Setting every $x_i=1/2$ gives value $3/2$, while any two
+requests share an edge. Whether $2/3$ always suffices remains open.
+
+\paragraph{Proof idea.}
+Let $x$ be a feasible fractional solution of weight $W$.
+Suppose for simplicity that every $x_i$ is an integer multiple of $1/k$,
+for some positive integer $k$. Make $kx_i$ copies of each request $i$,
+each of weight $w_i$. The resulting collection has total weight $kW$,
+and by feasibility of $x$, its load on each edge $e$ is at most $ku_e$.
+
+Suppose we could partition this collection into $2k$ sets, each
+respecting the original edge capacities and containing at most one
+copy of each request. Then the heaviest of these sets would have
+weight at least
+\[
+                         \frac{kW}{2k}=\frac W2,
+\]
+as desired.
+
+It is convenient to think of this partitioning problem as a coloring
+problem, where each color corresponds to one of the sets of paths.
+Thus, our goal is to color the copies using at most $2k$ colors so
+that each edge $e$ is used by at most $u_e$ copies of any given color,
+and copies of the same request receive distinct colors.
+
+\section{From fractional solutions to path colorings}\label{sec:reduction}
+
+We first show that the requirement that copies of the same request
+receive distinct colors can be enforced using edge capacities alone.
+We use the following observation of Harb~\cite[Section~2]{Har26}.
+
+For each request $i$ with endpoints $s_i$ and $t_i$, attach two new
+leaves $s_i'$ and $t_i'$ to $s_i$ and $t_i$, respectively, and assign
+capacity one to both new edges. Extend $P_i$ to the path between
+$s_i'$ and $t_i'$. We perform this operation \emph{before} making
+copies of the requests, so that all copies of a request share the
+same two new edges. Consequently, any coloring that respects the
+edge capacities must assign distinct colors to copies of the same
+request.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics{figures/private.pdf}
+\captionof{figure}{All copies of request $i$ share the two new edges of capacity one.}
+\label{fig:private}
+\end{minipage}\end{center}
+
+We give different requests different pairs of leaves, even if they
+have the same endpoints. If $s_i=t_i$, we attach two distinct leaves
+at that vertex.
+
+This observation has the additional benefit that every path
+now joins two distinct leaves. We may therefore restrict
+our attention to such paths.
+
+Our main technical result is the following theorem.
+
+\begin{theorem}\label{thm:color}
+Let $k$ be a positive integer such that $k+1$ is prime. Let
+$\Pcal$ be a finite collection of paths between distinct leaves
+of a finite tree $T$ with positive integer edge capacities $u_e$.
+Repeated paths are allowed.
+
+If the load of $\Pcal$ on each edge $e$ is at most $ku_e$, then
+we can color the paths using $2k-1$ colors so that, for every
+edge $e$, at most $u_e$ paths of any one color use $e$.
+\end{theorem}
+
+The primality assumption comes from a result of Ercan~\cite{Erc26}.
+For our application it suffices that Theorem~\ref{thm:color} hold
+for arbitrarily large values of $k$.
+
+\newpage
+\begin{proof}[Reduction of Theorem~\ref{thm:main} to Theorem~\ref{thm:color}]
+Let $x$ be feasible for~\eqref{lp} with value
+$W=\sum_{i\in\F}w_i x_i$. Let $k$ be a positive integer
+such that $k+1$ is prime.
+
+Extend the paths as described above and make $\lfloor kx_i\rfloor$
+copies of each extended path $P_i$, each of weight $w_i$.
+The load on every original edge $e$ is at most
+\[
+    \sum_{i:\,e\in P_i}\lfloor kx_i\rfloor
+    \le k\sum_{i:\,e\in P_i}x_i
+    \le ku_e.
+\]
+The load on either of the two new edges associated with request $i$
+is $\lfloor kx_i\rfloor\le k$, since $x_i\le 1$.
+
+A coloring as in Theorem~\ref{thm:color} partitions the copies
+into $2k-1$ color classes, each respecting the original capacities.
+Moreover, each color class contains at most one copy of each
+request, by construction. Each class therefore corresponds to
+a feasible subset of the original requests of the same weight.
+
+Taking the heaviest color class gives
+\[
+    \OPT
+    \ge \frac{1}{2k-1}
+        \sum_{i\in\F}w_i\lfloor kx_i\rfloor
+    = \frac{k}{2k-1}
+        \sum_{i\in\F}w_i\frac{\lfloor kx_i\rfloor}{k}.
+\]
+There are infinitely many primes. Letting $k$ tend to infinity
+along integers for which $k+1$ is prime gives $\OPT\ge W/2$,
+since $\lfloor kx_i\rfloor/k\to x_i$ for each $i$ and $\F$ is finite.
+\end{proof}
+
+\subsection{The star case}
+
+To see where the bound of $2k-1$ colors comes from, consider first
+the case where $T$ is a star, with all leaves adjacent to the same
+vertex. We claim that we can color the paths greedily, in any order.
+
+Suppose we are about to color a path $P$ joining two leaves, and
+let $e$ and $f$ be its two edges. A color is unavailable on $e$
+only if we have already assigned it to $u_e$ paths using $e$.
+Since $P$ itself is still uncolored, at most $ku_e-1$ paths
+using $e$ have been colored. Thus the number of unavailable
+colors on $e$ is at most
+\[
+    \left\lfloor\frac{ku_e-1}{u_e}\right\rfloor=k-1.
+\]
+Similarly, at most $k-1$ colors are unavailable on $f$. Hence at
+most $2k-2$ colors are unavailable for $P$, and one of our
+$2k-1$ colors is always available.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics{figures/star.pdf}
+\captionof{figure}{For $k=2$ and unit capacities, blue is unavailable on $e$ and orange on $f$. Green is available on both.}\label{fig:star}
+\end{minipage}\end{center}
+
+The difficulty with extending this argument to an arbitrary tree
+is that a path may contain many edges. Although each edge rules
+out at most $k-1$ colors, different edges may rule out different
+colors.
+
+\subsection{The idea for general trees}
+
+We may assume $k\ge2$, since for $k=1$ a single color suffices.
+We may also assume that $T$ has at least two edges. If $T$ has
+only one edge $e$, we can divide its at most $ku_e$ paths
+into $k$ sets of at most $u_e$ paths each.
+If $T$ has no edges, there are no paths to color.
+
+Root $T$ at any vertex that is not a leaf and draw the root
+at the top. For an edge $vw$ with $v$ closer to the root, we
+call $v$ the parent of $w$ and $w$ a child of $v$. The subtree
+rooted at $v$ consists of $v$ and its descendants, i.e., all
+vertices whose paths to the root pass through $v$. A path
+from a vertex to a descendant is a \emph{downward path}.
+
+Consider a path $P$ joining two leaves $s$ and $t$. The paths
+from the root to $s$ and $t$ coincide up to some vertex $v$ and
+then go to different children of $v$. Thus $v$ is the vertex
+of $P$ closest to the root. We call $v$ the \emph{highest vertex}
+of $P$, and the paths from $v$ to $s$ and from $v$ to $t$ the
+two \emph{halves} of $P$.
+
+Suppose we could guarantee that at least $k$ colors are available
+for the \emph{entire} half going from $v$ to $s$, and similarly
+for the half going from $v$ to $t$. Since there are only $2k-1$
+colors in total, the two sets of available colors must intersect. We could then assign a common
+color to $P$, just as in the star case.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics{figures/halves.pdf}
+\captionof{figure}{The two halves of $P$ start at $v$ with edges $f$ and $g$.}
+\label{fig:halves}
+\end{minipage}\end{center}
+
+The question is how to obtain such a guarantee. Our approach
+is to exploit the freedom to recolor other paths.
+
+\section{Coloring the halves separately}\label{sec:separate}
+
+We visit the vertices in order of increasing distance from the
+root. At each vertex $v$ we color all paths whose highest vertex
+is $v$, in any order. We fix this order once and for all.
+
+When we reach $v$, every path coming into $v$ from above has
+already been colored, since its highest vertex is above $v$.
+The paths we must now color join leaves in two different child
+subtrees of $v$.
+
+Suppose for the moment that we have a tentative coloring of
+all the halves, respecting the edge capacities. The two halves
+of a path may have different colors. When we give a path $P$
+its final color, we must keep the colors of all earlier paths.
+We may, however, change the tentative colors of the halves of
+any path that comes later.
+
+We would like to choose the tentative colorings so that after
+fixing the colors of all paths preceding $P$, we still have
+at least $k$ choices for the color of each half of $P$. The
+following example illustrates why we may need to recolor a
+later path.
+
+\newpage
+
+\subsection{An example}
+
+Take $k=2$, so that we have three colors, and suppose every edge
+has capacity one. In Figure~\ref{fig:example}, we have just reached $v$.
+Two paths $R$ and $S$ come from above $v$, with colors $1$
+and $2$, respectively. We show only the parts of these paths
+from the parent $r$ of $v$ down to the leaves $a$ and $c$.
+
+We must now color $P=avwb$. The path $Q=bwc$ will be colored
+when we reach $w$.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.99\linewidth]{figures/example.pdf}
+\captionof{figure}{All three colors are blocked on $P$ if we keep the tentative color of $Q$.}
+\label{fig:example}
+\end{minipage}\end{center}
+
+In the first drawing, $P$ has tentative color $2$ on $va$
+and color $1$ on $vwb$. Both halves of $Q$ have color $3$.
+What color can we give $P$? The path $R$ rules out color $1$
+on $va$, $S$ rules out color $2$ on $vw$, and $Q$ rules out
+color $3$ on $wb$.
+
+However, only the colors of $R$ and $S$ are fixed. We can
+give $P$ color $3$ throughout if at the same time we change
+the tentative color of $Q$ on $wb$ to $1$, as in the second
+drawing. When we reach $w$, we can give both halves of $Q$ color $1$.
+
+\subsection{A table for the example}
+
+We now explain how to choose the tentative colors. Consider the six
+downward paths in Figure~\ref{fig:example}. The first two are
+$r\to a$ and $r\to c$, the parts of $R$ and $S$ shown in the
+drawing. Next come the two halves of $P$, and finally the two
+halves of $Q$.
+
+Each leaf edge is easy to deal with. We simply require that
+the two paths ending at that leaf have different colors. But
+the paths $r\to c$ and $v\to b$ must also have different colors,
+since they both use $vw$. How do we enforce this condition?
+
+Notice that each of these two paths has just one endpoint in
+the subtree rooted at $w$. Each half of $Q$ has \emph{both}
+endpoints there. This suggests keeping track of both endpoints of every path.
+
+Make a table with one row for each downward path and one
+column for each vertex. In each row mark the two cells at
+the endpoints of the path. Fill the two marked cells with
+distinct colors. We also require that no column repeat a color.
+
+Give each path the color at its \emph{end}. For instance, for
+$w\to c$ we use the color in column $c$. What is the use of
+the color in column $w$?
+
+Write $x$ and $y$ for the colors of $r\to c$ and $v\to b$,
+the two paths using $vw$.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics{figures/table.pdf}
+\captionof{figure}{If $x$ and $y$ are red, only the circled cells can take red in the last two rows.}
+\label{fig:table}
+\end{minipage}\end{center}
+
+The three leaf edges are taken care of since no column repeats
+a color. But we could still set $x=y$. Indeed, fill the end
+columns first, putting red at both $x$ and $y$. We can then
+fill the start columns since each of their two marked cells
+has two choices.
+
+Now suppose we can keep the first four rows unchanged and use
+\emph{any} prescribed pair of colors in both remaining rows.
+We claim that $x\ne y$. Otherwise, call their common color red and try
+to put red and blue in each of the last two rows. All four
+entries are in the shaded columns $w,b,c$. Since $b$ and $c$
+already contain red, both new reds must go in column $w$,
+which is impossible.
+
+\subsection{Filling the table}
+
+We use the following result of Ercan, stated in the form we need.
+
+\begin{theorem}[Ercan {\cite[Corollary~9]{Erc26}}]\label{thm:ercan}
+Let $k\ge 2$ with $k+1$ prime. In a square table mark $k$ cells
+in each row and $k$ cells in each column. A filling assigns each
+marked cell one of $2k-1$ colors, without repeating a color in
+any row or column.
+
+There is a nonempty family of such fillings with the following
+property. Take any filling in the family and keep any number
+of rows from the top. Choose any $k$ distinct colors. We can
+refill each remaining row with these $k$ colors and still have
+a filling in the family.
+\end{theorem}
+
+To obtain this formulation, use Ercan's procedure for filling the
+rows from top to bottom. For each row we specify any $k$ distinct
+colors. The procedure places them before we specify the colors
+for the next row, without changing earlier entries or repeating
+a color in a column.\footnote{In
+\cite[Theorem~6(2) and Corollary~9]{Erc26}, take $q=k+1$ and rank
+$k$. Join a row to a column if their common cell is marked. This
+gives a simple $k$-regular bipartite graph with at least $k$ vertices
+on each side in the nonempty case. Represent the colors by vectors
+in $\mathbb C^k$, any $k$ of which form a basis~\cite[p.~9]{Erc26}.
+Each row gives a basis and each column receives a basis, so no
+column can repeat a color.}
+Fix such a procedure, breaking ties the same way every time.
+Take as our family all fillings it can produce. To keep the first $j$ rows
+of one of these fillings, specify the same colors as before for
+those rows. We can then prescribe any one set of $k$ colors
+for all remaining rows.
+
+\paragraph{How many choices do we have for one cell?}
+Keep the first $j$ rows of a filling in this family. At least
+$k$ colors are possible in any one marked cell of a later row.
+Otherwise at least $k$ of our $2k-1$ colors would be impossible
+there. Refill every remaining row with these $k$
+colors. One of them must go in the cell, a contradiction.
+
+\subsection{Constructing the table for an arbitrary tree}
+
+List the paths in $\Pcal$ in our chosen order. Replace each
+path by its two halves, in either order. We now have a list
+of downward paths. Those starting closer to the root come
+first. The load on each edge $e$ is still at most $ku_e$.
+
+We may now use several columns per vertex. For each path put
+one mark at its end and $k-1$ marks at its start. As in the
+example, a path entering a subtree has just one mark there.
+A path entirely in the subtree has all $k$.
+
+\paragraph{Adding paths.}
+At each vertex we would like to divide the paths starting there
+into groups of $k$, and do the same for the paths ending there.
+We first make both counts multiples of $k$.
+
+On each edge $e$ add paths of length one, going down the tree,
+until its load is $ku_e$. At any vertex, both the number of paths
+entering from above and the number leaving for the children are
+now multiples of $k$. Excluding the paths that do both subtracts
+the same number from each count. Hence the numbers of paths
+ending and starting there differ by a multiple of $k$.
+
+We may also add a path of length zero from a vertex to itself.
+This adds one start and one end without using any edge. Do this
+at each vertex until the number of ends is a multiple of $k$.
+The number of starts is then also a multiple of $k$.
+
+\paragraph{Marking the cells.}
+Make one row per path, ordered by the distance of its start
+from the root. In case of ties keep the original order of the
+halves and put the added paths last.
+\begin{enumerate}
+\item At each vertex divide the paths ending there into groups
+of $k$. For each group make one column at this vertex and mark
+the rows of its $k$ paths.
+\item Similarly, divide the paths starting at each vertex into
+groups of $k$. For each group make $k-1$ new columns at this
+vertex, marking the same $k$ rows in each column.
+\end{enumerate}
+Even a path of length zero uses different columns for its
+start and end. Every row and column has $k$ marks, so the table
+is square. Apply Theorem~\ref{thm:ercan} and read the color of
+each path at its end.
+
+\subsection{Checking the edge capacities}
+
+Let $e$ join $v$ to its parent. We claim that in any filling in
+our family, at most $u_e$ paths of each color use $e$. As in
+Figure~\ref{fig:table}, shade all columns at $v$ and its descendants.
+
+Including the added paths, exactly $ku_e$ paths use $e$.
+Each has just one mark in a shaded column, namely the mark
+giving the path its color. Suppose $m$ paths lie entirely in
+the subtree rooted at $v$. Each has all $k$ marks in shaded
+columns. No other path has a mark there. Since each column
+has $k$ marks, the number of shaded columns is
+\[
+                       \frac{ku_e+km}{k}=u_e+m.
+\]
+
+Suppose $h$ paths using $e$ are red in some filling. Keep all
+rows up to and including the last path using $e$. The $m$
+paths entirely in the subtree start farther from the root,
+so all $m$ come later.
+
+Refill every remaining row with the same $k$ colors, including
+red. Each of the $m$ rows now has a red entry in a shaded column,
+even if the path itself gets a different color. These $m$ new
+reds and the $h$ we kept must occupy distinct shaded columns. Thus
+\[
+                         h+m\le u_e+m.
+\]
+The paths using $e$ kept their colors. Hence $h\le u_e$ in the original filling.
+
+\section{Putting the two halves together}
+
+We now return to the paths in $\Pcal$. Each has two consecutive
+rows in the table, one for each half. We leave the added rows
+in the table but ignore the colors of the added paths.
+
+Take any filling in our family and keep all rows above the two
+rows for a path $P$. We have at least $k$ choices for the color of each
+half of $P$, by the observation following Theorem~\ref{thm:ercan}.
+There is one subtlety. Even if red is possible for each half,
+we have no guarantee that a single filling gives red to both
+halves. But the two halves share no edge, so we can use a
+different filling for each.
+
+\begin{proof}[Proof of Theorem~\ref{thm:color}]
+As we proceed down the tree, we give each edge $e$ its own
+filling of the whole table, chosen from our family. We require
+this filling to agree with the colors already fixed on $e$.
+The colors it gives to halves that do not use $e$ are irrelevant.
+
+Consider what happens when we reach a vertex $v$. If $v$ is
+the root, start with any filling in our family on each edge
+to a child. Otherwise, we have already chosen a filling for
+the edge from the parent of $v$ to $v$. Give each edge
+from $v$ to a child its own copy of this filling.
+
+Suppose a path enters $v$ from above and continues to a child
+$w$. The two edges belong to the same half of the path. Thus
+the filling for $vw$ already gives this half its correct color.
+
+It remains to color the paths whose highest vertex is $v$.
+Consider the next such path $P$, and let $f$ and $g$ be the
+two edges of $P$ at $v$, as in Figure~\ref{fig:halves}. In the
+filling for $f$, keep all rows above the two for $P$. We have at least
+$k$ choices for the color of the half using $f$. Similarly,
+the filling for $g$ gives us at least $k$ choices for the
+other half.
+
+Since there are only $2k-1$ colors, choose a color common to
+the two sets and assign it to $P$. Replace the filling for
+$f$ by one giving this color to the half using $f$ and keeping
+the earlier rows unchanged. Do the same independently for $g$.
+It does not matter what color the filling for $f$ gives the
+half using $g$, or vice versa.
+
+Repeat for all paths whose highest vertex is $v$. Every path
+using an edge from $v$ to a child now has its final color. It
+either came from above or was colored at $v$. Keep the resulting
+fillings on these edges and continue down the tree.
+
+Every path receives a color at its highest vertex. On each
+edge the final colors agree with a filling in our family and
+hence respect the capacity of that edge. This proves
+Theorem~\ref{thm:color} and hence Theorem~\ref{thm:main}.
+\end{proof}
+
+\paragraph{Returning to Figure~\ref{fig:example}.}
+On $va$, the path $R$ rules out color $1$ for $P$. Since we
+have at least two choices for this half, both $2$ and $3$ must
+be possible. On $vw$, the path $S$ rules out $2$, so both $1$
+and $3$ must be possible for the entire half $vwb$. Thus we give
+$P$ color $3$. The choices for $Q$ are now $\{1,2\}$ on $wb$
+and $\{1,3\}$ on $wc$, giving $Q$ color $1$.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{CMS}
+C.~Chekuri, M.~Mydlarz, and F.~B. Shepherd.
+Multicommodity demand flow in a tree and packing integer programs.
+\emph{ACM Transactions on Algorithms}, 3(3), Article~27, 2007.
+\bibitem{CJR}
+J.~Cheriyan, T.~Jord\'an, and R.~Ravi.
+On 2-coverings and 2-packings of laminar families.
+In \emph{Algorithms---ESA '99}, volume 1643 of \emph{Lecture Notes in
+Computer Science}, pages 510--520. Springer, 1999.
+\bibitem{Erc26}
+E.~Ercan.
+Rota's basis conjecture in dimension and characteristic $p$.
+\href{https://arxiv.org/abs/2612.11136v1}{arXiv:2612.11136v1}, 2026.
+\bibitem{Har26}
+E.~Harb.
+Improved integrality gap for multicommodity flow on trees.
+\href{https://arxiv.org/abs/2609.07949}{arXiv:2609.07949v1}, 2026.
+\end{thebibliography}
+\end{document}

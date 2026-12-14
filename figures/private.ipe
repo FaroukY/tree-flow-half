@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="draw.py">
+  <info tex="pdftex" />
+  <preamble>\input{glyphtounicode}\pdfgentounicode=1 \usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb}</preamble>
+  <ipestyle name="tree-flow">
+    <layout paper="326 58" origin="0 0" frame="326 58" crop="no" />
+    <color name="ink" value="0.095 0.125 0.165" />
+    <color name="tree" value="0.36 0.40 0.46" />
+    <color name="bluepath" value="0.055 0.275 0.55" />
+    <color name="localpath" value="0.65 0.205 0.035" />
+    <color name="greenpath" value="0.00 0.39 0.30" />
+    <color name="redentry" value="0.68 0.09 0.10" />
+    <color name="subtree" value="0.885 0.933 0.970" />
+    <color name="pale" value="0.80 0.83 0.86" />
+  </ipestyle>
+  <page>
+    <layer name="tree" />
+    <layer name="paths" />
+    <layer name="nodes" />
+    <layer name="labels" />
+    <view layers="tree paths nodes labels" active="labels" />
+    <path layer="paths" stroke="ink" pen="1.65" cap="1" join="1">18 29 m
+97 29 l
+</path>
+    <path layer="tree" stroke="tree" pen="1.1" cap="1" join="1">97 29 m
+117 29 l
+</path>
+    <path layer="tree" stroke="tree" pen="1.1" cap="1" join="1" dash="[1.2 3.5] 0">117 29 m
+209 29 l
+</path>
+    <path layer="tree" stroke="tree" pen="1.1" cap="1" join="1">209 29 m
+229 29 l
+</path>
+    <path layer="paths" stroke="ink" pen="1.65" cap="1" join="1">229 29 m
+308 29 l
+</path>
+    <path layer="nodes" fill="ink">2.45 0 0 2.45 18 29 e
+</path>
+    <text layer="labels" type="label" pos="18 45" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{12}{14}\selectfont $s_i'$</text>
+    <path layer="nodes" fill="ink">2.45 0 0 2.45 97 29 e
+</path>
+    <text layer="labels" type="label" pos="97 45" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{12}{14}\selectfont $s_i$</text>
+    <path layer="nodes" fill="ink">2.45 0 0 2.45 229 29 e
+</path>
+    <text layer="labels" type="label" pos="229 45" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{12}{14}\selectfont $t_i$</text>
+    <path layer="nodes" fill="ink">2.45 0 0 2.45 308 29 e
+</path>
+    <text layer="labels" type="label" pos="308 45" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{12}{14}\selectfont $t_i'$</text>
+    <text layer="labels" type="label" pos="57 12" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{10.5}{12.5}\selectfont capacity $1$</text>
+    <text layer="labels" type="label" pos="269 12" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{10.5}{12.5}\selectfont capacity $1$</text>
+    <text layer="labels" type="label" pos="163 12" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{10.5}{12.5}\selectfont original path $P_i$</text>
+  </page>
+</ipe>

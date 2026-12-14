@@ -1,0 +1,2 @@
+# Preserve the archive byte for byte, including the original line endings.
+ALL_ATTEMPTS_FLATTENED.md -text linguist-generated=true

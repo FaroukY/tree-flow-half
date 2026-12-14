@@ -1,0 +1,216 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="draw.py">
+  <info tex="pdftex" />
+  <preamble>\input{glyphtounicode}\pdfgentounicode=1 \usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb}</preamble>
+  <ipestyle name="tree-flow">
+    <layout paper="462 180" origin="0 0" frame="462 180" crop="no" />
+    <color name="ink" value="0.095 0.125 0.165" />
+    <color name="tree" value="0.36 0.40 0.46" />
+    <color name="bluepath" value="0.055 0.275 0.55" />
+    <color name="localpath" value="0.65 0.205 0.035" />
+    <color name="greenpath" value="0.00 0.39 0.30" />
+    <color name="redentry" value="0.68 0.09 0.10" />
+    <color name="subtree" value="0.885 0.933 0.970" />
+    <color name="pale" value="0.80 0.83 0.86" />
+  </ipestyle>
+  <page>
+    <layer name="tree" />
+    <layer name="paths" />
+    <layer name="nodes" />
+    <layer name="labels" />
+    <view layers="tree paths nodes labels" active="labels" />
+    <path layer="tree" stroke="pale" pen="1" cap="1" join="1">57 140 m
+57 105 l
+13 22 l
+</path>
+    <path layer="tree" stroke="pale" pen="1" cap="1" join="1">57 105 m
+96 64 l
+62 22 l
+</path>
+    <path layer="tree" stroke="pale" pen="1" cap="1" join="1">96 64 m
+134 22 l
+</path>
+    <path layer="paths" stroke="bluepath" pen="2" cap="1" join="1">53 140 m
+53 106 l
+10 24 l
+</path>
+    <path layer="paths" stroke="localpath" pen="2" cap="1" join="1">61 140 m
+61 107 l
+99 67 l
+137 25 l
+</path>
+    <path layer="paths" stroke="localpath" pen="2" cap="1" join="1">16 20 m
+57 98 l
+</path>
+    <path layer="paths" stroke="bluepath" pen="2" cap="1" join="1">57 98 m
+90 64 l
+59 25 l
+</path>
+    <path layer="paths" stroke="greenpath" pen="2" cap="1" join="1">65 19 m
+96 57 l
+</path>
+    <path layer="paths" stroke="greenpath" pen="2" cap="1" join="1">96 57 m
+131 19 l
+</path>
+    <path layer="nodes" fill="ink">2.35 0 0 2.35 13 22 e
+</path>
+    <path layer="nodes" fill="ink">2.35 0 0 2.35 62 22 e
+</path>
+    <path layer="nodes" fill="ink">2.35 0 0 2.35 134 22 e
+</path>
+    <path layer="nodes" fill="ink">2.35 0 0 2.35 57 140 e
+</path>
+    <path layer="nodes" fill="ink">4.3 0 0 4.3 57 105 e
+</path>
+    <path layer="nodes" fill="ink">4.3 0 0 4.3 96 64 e
+</path>
+    <text layer="labels" type="label" pos="13 8" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.6}{13.6}\selectfont $a$</text>
+    <text layer="labels" type="label" pos="62 8" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.6}{13.6}\selectfont $b$</text>
+    <text layer="labels" type="label" pos="134 8" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.6}{13.6}\selectfont $c$</text>
+    <text layer="labels" type="label" pos="57 151" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.7}{13.7}\selectfont $r$</text>
+    <text layer="labels" type="label" pos="44 109" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.7}{13.7}\selectfont $v$</text>
+    <text layer="labels" type="label" pos="108 73" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.7}{13.7}\selectfont $w$</text>
+    <text layer="labels" type="label" pos="41 125" stroke="bluepath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11}{13}\selectfont $R$</text>
+    <text layer="labels" type="label" pos="74 125" stroke="localpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11}{13}\selectfont $S$</text>
+    <text layer="labels" type="label" pos="24 70" stroke="bluepath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $1$</text>
+    <text layer="labels" type="label" pos="46 55" stroke="localpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $2$</text>
+    <text layer="labels" type="label" pos="85 93" stroke="localpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $2$</text>
+    <text layer="labels" type="label" pos="66 76" stroke="bluepath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $1$</text>
+    <text layer="labels" type="label" pos="69 49" stroke="bluepath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $1$</text>
+    <text layer="labels" type="label" pos="90 34" stroke="greenpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $3$</text>
+    <text layer="labels" type="label" pos="104 34" stroke="greenpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $3$</text>
+    <text layer="labels" type="label" pos="127 49" stroke="localpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $2$</text>
+    <text layer="labels" type="label" pos="74 171" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{10.6}{12.6}\selectfont Tentative colors</text>
+    <path layer="tree" stroke="pale" pen="1" cap="1" join="1">213 140 m
+213 105 l
+169 22 l
+</path>
+    <path layer="tree" stroke="pale" pen="1" cap="1" join="1">213 105 m
+252 64 l
+218 22 l
+</path>
+    <path layer="tree" stroke="pale" pen="1" cap="1" join="1">252 64 m
+290 22 l
+</path>
+    <path layer="paths" stroke="bluepath" pen="2" cap="1" join="1">209 140 m
+209 106 l
+166 24 l
+</path>
+    <path layer="paths" stroke="localpath" pen="2" cap="1" join="1">217 140 m
+217 107 l
+255 67 l
+293 25 l
+</path>
+    <path layer="paths" stroke="greenpath" pen="2" cap="1" join="1">172 20 m
+213 98 l
+</path>
+    <path layer="paths" stroke="greenpath" pen="2" cap="1" join="1">213 98 m
+246 64 l
+215 25 l
+</path>
+    <path layer="paths" stroke="bluepath" pen="2" cap="1" join="1">221 19 m
+252 57 l
+</path>
+    <path layer="paths" stroke="greenpath" pen="2" cap="1" join="1">252 57 m
+287 19 l
+</path>
+    <path layer="nodes" fill="ink">2.35 0 0 2.35 169 22 e
+</path>
+    <path layer="nodes" fill="ink">2.35 0 0 2.35 218 22 e
+</path>
+    <path layer="nodes" fill="ink">2.35 0 0 2.35 290 22 e
+</path>
+    <path layer="nodes" fill="ink">2.35 0 0 2.35 213 140 e
+</path>
+    <path layer="nodes" fill="ink">4.3 0 0 4.3 213 105 e
+</path>
+    <path layer="nodes" fill="ink">4.3 0 0 4.3 252 64 e
+</path>
+    <text layer="labels" type="label" pos="169 8" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.6}{13.6}\selectfont $a$</text>
+    <text layer="labels" type="label" pos="218 8" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.6}{13.6}\selectfont $b$</text>
+    <text layer="labels" type="label" pos="290 8" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.6}{13.6}\selectfont $c$</text>
+    <text layer="labels" type="label" pos="213 151" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.7}{13.7}\selectfont $r$</text>
+    <text layer="labels" type="label" pos="200 109" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.7}{13.7}\selectfont $v$</text>
+    <text layer="labels" type="label" pos="264 73" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.7}{13.7}\selectfont $w$</text>
+    <text layer="labels" type="label" pos="197 125" stroke="bluepath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11}{13}\selectfont $R$</text>
+    <text layer="labels" type="label" pos="230 125" stroke="localpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11}{13}\selectfont $S$</text>
+    <text layer="labels" type="label" pos="180 70" stroke="bluepath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $1$</text>
+    <text layer="labels" type="label" pos="202 55" stroke="greenpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $3$</text>
+    <text layer="labels" type="label" pos="241 93" stroke="localpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $2$</text>
+    <text layer="labels" type="label" pos="222 76" stroke="greenpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $3$</text>
+    <text layer="labels" type="label" pos="225 49" stroke="greenpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $3$</text>
+    <text layer="labels" type="label" pos="246 34" stroke="bluepath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $1$</text>
+    <text layer="labels" type="label" pos="260 34" stroke="greenpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $3$</text>
+    <text layer="labels" type="label" pos="283 49" stroke="localpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $2$</text>
+    <text layer="labels" type="label" pos="230 171" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{10.6}{12.6}\selectfont After coloring $P$</text>
+    <path layer="tree" stroke="pale" pen="1" cap="1" join="1">369 140 m
+369 105 l
+325 22 l
+</path>
+    <path layer="tree" stroke="pale" pen="1" cap="1" join="1">369 105 m
+408 64 l
+374 22 l
+</path>
+    <path layer="tree" stroke="pale" pen="1" cap="1" join="1">408 64 m
+446 22 l
+</path>
+    <path layer="paths" stroke="bluepath" pen="2" cap="1" join="1">365 140 m
+365 106 l
+322 24 l
+</path>
+    <path layer="paths" stroke="localpath" pen="2" cap="1" join="1">373 140 m
+373 107 l
+411 67 l
+449 25 l
+</path>
+    <path layer="paths" stroke="greenpath" pen="2" cap="1" join="1">328 20 m
+369 98 l
+</path>
+    <path layer="paths" stroke="greenpath" pen="2" cap="1" join="1">369 98 m
+402 64 l
+371 25 l
+</path>
+    <path layer="paths" stroke="bluepath" pen="2" cap="1" join="1">377 19 m
+408 57 l
+</path>
+    <path layer="paths" stroke="bluepath" pen="2" cap="1" join="1">408 57 m
+443 19 l
+</path>
+    <path layer="nodes" fill="ink">2.35 0 0 2.35 325 22 e
+</path>
+    <path layer="nodes" fill="ink">2.35 0 0 2.35 374 22 e
+</path>
+    <path layer="nodes" fill="ink">2.35 0 0 2.35 446 22 e
+</path>
+    <path layer="nodes" fill="ink">2.35 0 0 2.35 369 140 e
+</path>
+    <path layer="nodes" fill="ink">4.3 0 0 4.3 369 105 e
+</path>
+    <path layer="nodes" fill="ink">4.3 0 0 4.3 408 64 e
+</path>
+    <text layer="labels" type="label" pos="325 8" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.6}{13.6}\selectfont $a$</text>
+    <text layer="labels" type="label" pos="374 8" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.6}{13.6}\selectfont $b$</text>
+    <text layer="labels" type="label" pos="446 8" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.6}{13.6}\selectfont $c$</text>
+    <text layer="labels" type="label" pos="369 151" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.7}{13.7}\selectfont $r$</text>
+    <text layer="labels" type="label" pos="356 109" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.7}{13.7}\selectfont $v$</text>
+    <text layer="labels" type="label" pos="420 73" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.7}{13.7}\selectfont $w$</text>
+    <text layer="labels" type="label" pos="353 125" stroke="bluepath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11}{13}\selectfont $R$</text>
+    <text layer="labels" type="label" pos="386 125" stroke="localpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11}{13}\selectfont $S$</text>
+    <text layer="labels" type="label" pos="336 70" stroke="bluepath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $1$</text>
+    <text layer="labels" type="label" pos="358 55" stroke="greenpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $3$</text>
+    <text layer="labels" type="label" pos="397 93" stroke="localpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $2$</text>
+    <text layer="labels" type="label" pos="378 76" stroke="greenpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $3$</text>
+    <text layer="labels" type="label" pos="381 49" stroke="greenpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $3$</text>
+    <text layer="labels" type="label" pos="402 34" stroke="bluepath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $1$</text>
+    <text layer="labels" type="label" pos="416 34" stroke="bluepath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $1$</text>
+    <text layer="labels" type="label" pos="439 49" stroke="localpath" halign="center" valign="center" size="normal" transformations="translations">\fontsize{11.4}{13.4}\selectfont $2$</text>
+    <text layer="labels" type="label" pos="386 171" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{10.6}{12.6}\selectfont After coloring $Q$</text>
+    <path layer="tree" stroke="pale" pen="0.7" cap="1" join="1">151 7 m
+151 176 l
+</path>
+    <path layer="tree" stroke="pale" pen="0.7" cap="1" join="1">307 7 m
+307 176 l
+</path>
+  </page>
+</ipe>

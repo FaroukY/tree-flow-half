@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="draw.py">
+  <info tex="pdftex" />
+  <preamble>\input{glyphtounicode}\pdfgentounicode=1 \usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb}</preamble>
+  <ipestyle name="tree-flow">
+    <layout paper="260 97" origin="0 0" frame="260 97" crop="no" />
+    <color name="ink" value="0.095 0.125 0.165" />
+    <color name="tree" value="0.36 0.40 0.46" />
+    <color name="bluepath" value="0.055 0.275 0.55" />
+    <color name="localpath" value="0.65 0.205 0.035" />
+    <color name="greenpath" value="0.00 0.39 0.30" />
+    <color name="redentry" value="0.68 0.09 0.10" />
+    <color name="subtree" value="0.885 0.933 0.970" />
+    <color name="pale" value="0.80 0.83 0.86" />
+  </ipestyle>
+  <page>
+    <layer name="tree" />
+    <layer name="paths" />
+    <layer name="nodes" />
+    <layer name="labels" />
+    <view layers="tree paths nodes labels" active="labels" />
+    <path layer="tree" stroke="ink" pen="1.2" cap="1" join="1">17 41 m
+130 41 l
+243 41 l
+</path>
+    <path layer="tree" stroke="ink" pen="1.2" cap="1" join="1">86 87 m
+130 41 l
+174 87 l
+</path>
+    <path layer="paths" stroke="bluepath" pen="2.2" cap="1" join="1">17 47 m
+116 47 l
+82 83 l
+</path>
+    <path layer="paths" stroke="localpath" pen="2.2" cap="1" join="1">243 47 m
+144 47 l
+178 83 l
+</path>
+    <path layer="nodes" fill="ink">2.45 0 0 2.45 17 41 e
+</path>
+    <path layer="nodes" fill="ink">2.45 0 0 2.45 130 41 e
+</path>
+    <path layer="nodes" fill="ink">2.45 0 0 2.45 243 41 e
+</path>
+    <path layer="nodes" fill="ink">2.45 0 0 2.45 86 87 e
+</path>
+    <path layer="nodes" fill="ink">2.45 0 0 2.45 174 87 e
+</path>
+    <text layer="labels" type="label" pos="73 30" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{12}{14}\selectfont $e$</text>
+    <text layer="labels" type="label" pos="187 30" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{12}{14}\selectfont $f$</text>
+    <path layer="paths" stroke="ink" pen="1.3" cap="1" join="1" dash="[4 3] 0">17 12 m
+119 12 l
+</path>
+    <path layer="paths" stroke="ink" pen="1.3" cap="1" join="1" dash="[4 3] 0">141 12 m
+243 12 l
+</path>
+    <text layer="labels" type="label" pos="130 12" stroke="ink" halign="center" valign="center" size="normal" transformations="translations">\fontsize{12}{14}\selectfont $P$</text>
+  </page>
+</ipe>

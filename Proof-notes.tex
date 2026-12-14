@@ -1,0 +1,235 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1in,footskip=32pt]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,
+  pdftitle={The half bound on one page and a counting proof of the table lemma}]{hyperref}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newtheorem*{lemma}{Table lemma}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE The half bound on one page\par}
+\end{center}
+
+Let $P_1,\ldots,P_n$ be paths of weights $w_i\ge0$ in a finite tree
+with positive integer edge capacities $u_e$. Suppose $0\le x_i\le1$
+and $\sum_{i:e\in P_i}x_i\le u_e$ on every edge $e$. Some subset of
+these paths respects all capacities and has weight at least
+$\frac12\sum_i w_ix_i$.
+
+Let $k\ge2$ with $k+1$ prime. Extend each $P_i$ to two new leaves by
+private edges of capacity one. Make $\lfloor kx_i\rfloor$ copies of
+weight $w_i$. Each edge $e$ has load at most $ku_e$. We will use
+$2k-1$ colors so that at most $u_e$ copies of any color use $e$.
+
+\paragraph{A fact about tables.}
+Mark $k$ cells per row and column of a square table.
+Fill the marks with our $2k-1$ colors, with no repeats in a row
+or column. By \href{https://arxiv.org/pdf/2612.11136v1\#page=12}{Ercan's Corollary~9}
+there is a nonempty family of such fillings with this property.
+Take any member. Keep the first $j$ rows, for any $j$, and choose
+$k$ distinct colors. We can refill every later row with these
+colors and stay in the family.
+
+Thus at least $k$ colors are possible at each remaining mark.
+Otherwise refill every remaining row with $k$ colors impossible there.
+
+\paragraph{The table.}
+Root the tree at any original vertex. Split each copy at its vertex
+nearest the root into two downward paths, its halves. Add downward
+paths of length one until each edge $e$ has load $ku_e$. At every
+vertex the numbers of paths arriving from above and leaving for the
+children are now multiples of $k$. Subtracting the paths that do both,
+we see that the numbers ending and starting there agree modulo $k$. Add paths
+of length zero to make both multiples of $k$.
+
+Make one row per downward path, ordered by the distance of its start
+from the root, keeping each copy's halves consecutive. At each vertex
+divide the paths ending there into groups of $k$. Make one column
+per group and mark its $k$ rows. Do the same for the paths starting
+there, making $k-1$ new columns per group. Every row and column has
+$k$ marks, so the table is square. A path takes the color at its end.
+
+\paragraph{The count.}
+In a filling in the family, suppose $h$ paths using an edge $e$
+are red. Shade the columns in the subtree rooted at the child
+endpoint of $e$. Each of the $ku_e$ paths using $e$ has only its end
+mark there. The $m$ paths entirely in the subtree have all $k$
+marks there. Thus there are $(ku_e+km)/k=u_e+m$ shaded columns.
+
+Keep all rows through the last path using $e$. The $m$ paths
+start farther from the root, so all come later. Refill the
+remaining rows with the same $k$ colors including red. Each of the $m$ rows now has a red
+in the shade. Together with the $h$ fixed reds these require
+$h+m$ distinct shaded columns. Thus $h+m\le u_e+m$ and $h\le u_e$.
+
+\paragraph{Joining the halves.}
+Color the copies in table order. On each edge keep a filling in the
+family agreeing with all colors fixed on that edge. Initially any
+filling will do.
+
+Let $H$ be one half of the next copy and $f$ its first edge. Every
+earlier half sharing an edge with $H$ also uses $f$, since both
+starts lie on the route from the root to the shared edge and the
+earlier half starts at least as high. Thus the filling on $f$ agrees
+with all earlier choices along $H$.
+
+Keep the rows before this copy in each first edge's filling.
+Each half admits at least $k$ of the $2k-1$ colors, so choose a
+common color. For each half take a filling giving it this color
+and preserving those rows. Use it on every edge of that half.
+This preserves all earlier choices there, and the two halves share
+no edge.
+
+The count applies on every edge. The private edges keep copies of
+each $P_i$ in distinct color classes. Thus the maximum
+feasible weight is at least the average
+$\sum_i w_i\lfloor kx_i\rfloor/(2k-1)$.
+Letting $k+1$ tend to infinity through the primes proves the claim.
+\hfill$\square$
+\newpage
+\begin{center}
+{\LARGE A counting proof of the table lemma\par}
+\end{center}
+
+This note gives a direct proof of the color case of
+\href{https://arxiv.org/pdf/2612.11136v1\#page=12}{Ercan's Corollary~9}
+used in the tree argument. The only facts we need about signs are that
+a transposition changes the sign and that signs multiply under composition.
+In particular, a cycle of length $d$ has sign $(-1)^{d-1}$, since we
+can write it as a product of $d-1$ transpositions.
+
+\begin{lemma}
+Let $p=k+1$ be prime. In an $n\times n$ table, mark $k$ cells
+in each row and each column. The positions are fixed in advance.
+
+For the first row we are given $k$ distinct colors to put in its marked
+cells, in any order we choose. Once we fill this row, we are given $k$
+distinct colors for the next row, and so on. We can always avoid
+repeating a color in a column without changing any earlier entry.
+\end{lemma}
+
+\paragraph{First use the same $k$ colors in every row.}
+Call these colors $1,\ldots,k$. Each way of filling the table without
+a repetition in any row or column gives a permutation of $1,\ldots,k$
+in every row and every column. Read rows from left to right and
+columns from top to bottom, skipping the unmarked cells.
+
+For a filling $F$, let $\epsilon(F)$ be the product of the signs of
+these $2n$ permutations. We claim that
+\[
+                          S=\sum_F\epsilon(F)\ne0.
+\]
+In other words, the numbers of positive and negative fillings differ.
+We prove this by counting pairs of fillings in two ways.
+
+Temporarily number the $N=nk$ marked cells with $1,\ldots,k$,
+allowing repetitions. Permute the entries within each
+row, then within each column. Count all ways to return to the starting
+assignment, weighting each by the product of the signs of the permutations.
+
+If the starting assignment has a repeated number in a row, fix such a
+pair. Interchanging these two equal entries before the row permutations
+pairs the ways of returning to the start with opposite signs.
+Otherwise, if a column has a repetition, fix such a pair and interchange
+its entries after the column permutations. Thus only starting assignments
+without repetitions contribute.
+
+For any surviving starting assignment $F$, the intermediate assignment
+$G$ after the row permutations is also a filling without repetitions.
+Its rows are permutations of the rows of $F$, and its columns are
+permutations of the columns of $F$. Conversely, any two such fillings
+$F,G$ uniquely determine how to go from $F$ to $G$ within rows and
+back to $F$ within columns. The sign is $\epsilon(F)\epsilon(G)$,
+since the sign of each rearrangement is the product of the signs
+of the old and new orders. Thus the total is $S^2$.
+
+Now fix the permutations. If their composition on the $N$ marked
+cells has $c$ cycles, counting fixed points, its sign is $(-1)^{N-c}$.
+An assignment returns to itself precisely when it is constant on each
+cycle. There are $k^c$ choices. Since $k\equiv-1\pmod p$, the contribution
+is $(-1)^{N-c}k^c\equiv(-1)^N\pmod p$. There are $(k!)^{2n}$ choices of
+the permutations, so
+\[
+                   S^2\equiv(-1)^N(k!)^{2n}\not\equiv0\pmod p.
+\]
+The last inequality follows from $p>k$ and primality. This proves the claim.
+
+\newpage
+\paragraph{Allowing the colors to change from row to row.}
+Keep the numbers $1,\ldots,k$ as temporary labels on the marked
+cells. Some initial rows have also received their actual colors.
+We want a repetition of a color in a column to make a signed sum
+vanish. For this, we would like to be able to interchange the
+labels at the two occurrences of that color.
+
+Suppose we give a cell of color $t$ and label $j$ a weight $w(t,j)$.
+We leave the choice of weights open for the moment. Interchanging
+the labels at two cells of the same color preserves the product
+of their weights. If the cells are in the same column this also
+reverses the sign of the column. To make the interchange possible
+we drop the restriction on the labels in a row once it is colored.
+
+More precisely, sum over all assignments of labels in which each
+column and each uncolored row contains $1,\ldots,k$ in some order.
+For each assignment multiply the signs of these orders and the
+weights of the colored cells. Write $W$ for the sum of the products.
+
+Initially $W=S\ne0$. If a column contains a repeated color, the
+interchange above pairs terms of opposite signs and $W=0$. It
+therefore suffices to keep $W$ nonzero.
+
+\paragraph{Filling one more row.}
+Let $t_1,\ldots,t_k$ be the colors offered for the next row. For
+a permutation $\pi$ let $W_\pi$ be the new sum after we put
+$t_{\pi(1)},\ldots,t_{\pi(k)}$ in this row. We claim that
+\[
+       \sum_\pi \sgn(\pi)W_\pi
+       = W\cdot D,\qquad
+       D=\sum_\pi\sgn(\pi)\prod_{j=1}^k w(t_{\pi(j)},j).
+\]
+
+Fix an assignment of labels allowed after the new row is colored.
+If two labels in this row are equal, interchanging the two colors
+in those positions leaves the product unchanged and reverses
+the sign of $\pi$. Such terms cancel.
+
+If the labels are $1,\ldots,k$ in that order, the signed sum of the
+new factors is exactly $D$. Permuting the labels multiplies this sum
+by the sign of their order, since each transposition of labels
+interchanges two positions in every permutation of the colors. This
+recovers precisely the row sign we used in $W$. All the other factors
+are unchanged, proving the identity.
+
+\paragraph{Choosing the weights.}
+We need $D\ne0$ for every choice of $k$ distinct colors.
+Number the colors by distinct positive integers as they appear and put
+$w(t,j)=2^{tj}$. A term of $D$ is now, up to sign, a power of two
+with exponent
+\[
+                  t_{\pi(1)}+2t_{\pi(2)}+\cdots+kt_{\pi(k)}.
+\]
+The smallest exponent occurs just once, when the colors are in
+decreasing order. Indeed, whenever a smaller color precedes a larger
+one, interchanging them strictly decreases the exponent. Dividing
+$D$ by its smallest power of two therefore gives an odd integer.
+
+Thus whenever $W\ne0$, at least one $W_\pi$ is nonzero. Choose
+such an order. This uses only the colors given so far and works
+until the table is full.\hfill$\square$
+
+\paragraph{The family used in the paper.}
+Fix the names of our $2k-1$ colors and an ordering of the permutations.
+Each time, list the offered colors in increasing order and use the
+first permutation with $W_\pi\ne0$. Take the family of all fillings
+obtained this way. To keep the first $j$ rows of one of these
+fillings, offer their colors again. We can then prescribe the same
+$k$ colors of our choice for every remaining row.
+\end{document}
