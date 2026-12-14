@@ -14,6 +14,8 @@ If you get stuck, [open an issue](https://github.com/FaroukY/tree-flow-half/issu
 
 One place I’d particularly like help with is [Section 4](Tree-flow.tex#L481). We split each path in two and color the halves separately. How do we get the two halves to agree without undoing our earlier choices? The [last page of the draft](Tree-flow.pdf) and the [first page of the notes](Proof-notes.pdf) give two ways of doing this. Which did you find easier to follow?
 
+**Please, no slop PRs.** I’d like the exposition to be written by humans, for humans, and preferably readable by humans. Take the time to read and digest the proof. If you spend half an hour trying to understand a paragraph and eventually think “Oh, why didn’t he just say X?”, please send me a PR saying X.
+
 You can [edit the paper](https://github.com/FaroukY/tree-flow-half/edit/main/Tree-flow.tex) or [edit the notes](https://github.com/FaroukY/tree-flow-half/edit/main/Proof-notes.tex) on GitHub and open a pull request. The LaTeX alone is fine. If you help simplify the proof or improve the exposition, feel free to add your name to the “Communicated by” line, or let me know how you’d like to be credited.
 
 ## Files
