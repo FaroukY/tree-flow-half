@@ -4,7 +4,7 @@
 
 In [my previous paper](https://arxiv.org/abs/2609.07949), I showed that we can always get at least 2/5 of the value of the LP. The claim in this draft is that we can get **at least 1/2**. Equivalently, the upper bound on the ratio of the LP optimum to the integral optimum improves from 5/2 to 2. The proof is existential.
 
-I gave ChatGPT Astra 6.3 Pro [`ALL_ATTEMPTS_FLATTENED.md`](ALL_ATTEMPTS_FLATTENED.md), a 31 MB file containing my previous paper and a record of earlier attempts to improve the bound. My entire prompt was “Improve the lower bound unconditionally.” Astra found the original proof. I take no credit for finding it.
+I gave ChatGPT Astra 6.3 Pro [`ALL_ATTEMPTS_FLATTENED.md`](ALL_ATTEMPTS_FLATTENED.md), a 31 MB file containing my previous paper and a record of ChatGPT Astra 6.2’s attempts to improve the bound. My entire prompt was “Improve the lower bound unconditionally.” Astra 6.3 Pro found the original proof. I take no credit for finding it.
 
 ## Help me simplify the proof
 
